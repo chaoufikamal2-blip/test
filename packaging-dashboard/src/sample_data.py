@@ -1,0 +1,166 @@
+"""Small in-memory demo dataset used when the real workbook is not available."""
+
+from __future__ import annotations
+
+import pandas as pd
+
+
+def demo_packaging_data() -> pd.DataFrame:
+    """Return realistic sample packaging intervention data for quick previews."""
+    records = [
+        {
+            "Date": "2026-04-01",
+            "N° OT": "OT-1001",
+            "Shift": "Morning",
+            "Machine / Zone": "Filler Line 1",
+            "Localisation": "Packaging",
+            "Demandeur": "Production",
+            "Type Intervention": "Corrective",
+            "Start Time": "06:20",
+            "End Time": "07:35",
+            "Duration Min": 75,
+            "Intervenant(s)": "Maintenance A",
+            "Cause / Problem": "Filler sensor jam",
+            "Intervention / Actions": "Cleaned sensor and adjusted guide",
+            "Result / Commentaire": "Line restarted",
+            "Spare Parts / Réf": "SENS-01",
+            "Quantity": 1,
+            "Status": "Closed",
+            "Repeat Issue": "Yes",
+        },
+        {
+            "Date": "2026-04-02",
+            "N° OT": "OT-1002",
+            "Shift": "Afternoon",
+            "Machine / Zone": "Cartoner",
+            "Localisation": "Packaging",
+            "Demandeur": "Production",
+            "Type Intervention": "Preventive",
+            "Start Time": "14:00",
+            "End Time": "14:40",
+            "Duration Min": 40,
+            "Intervenant(s)": "Maintenance B",
+            "Cause / Problem": "Weekly PM checklist",
+            "Intervention / Actions": "Lubrication and safety check",
+            "Result / Commentaire": "OK",
+            "Spare Parts / Réf": "",
+            "Quantity": 0,
+            "Status": "Closed",
+            "Repeat Issue": "No",
+        },
+        {
+            "Date": "2026-04-04",
+            "N° OT": "OT-1003",
+            "Shift": "Night",
+            "Machine / Zone": "Wrapper",
+            "Localisation": "Packaging",
+            "Demandeur": "Quality",
+            "Type Intervention": "Corrective",
+            "Start Time": "23:10",
+            "End Time": "01:00",
+            "Duration Min": 110,
+            "Intervenant(s)": "Maintenance C",
+            "Cause / Problem": "Film material tearing",
+            "Intervention / Actions": "Changed reel and corrected tension",
+            "Result / Commentaire": "Monitoring required",
+            "Spare Parts / Réf": "FILM-A",
+            "Quantity": 1,
+            "Status": "Follow-up",
+            "Repeat Issue": "Yes",
+        },
+        {
+            "Date": "2026-04-07",
+            "N° OT": "OT-1004",
+            "Shift": "Morning",
+            "Machine / Zone": "Filler Line 1",
+            "Localisation": "Packaging",
+            "Demandeur": "Production",
+            "Type Intervention": "Corrective",
+            "Start Time": "08:30",
+            "End Time": "10:05",
+            "Duration Min": 95,
+            "Intervenant(s)": "Maintenance A",
+            "Cause / Problem": "Filler sensor jam",
+            "Intervention / Actions": "Replaced sensor bracket",
+            "Result / Commentaire": "OK",
+            "Spare Parts / Réf": "BRKT-12",
+            "Quantity": 1,
+            "Status": "Closed",
+            "Repeat Issue": "Yes",
+        },
+        {
+            "Date": "2026-04-09",
+            "N° OT": "OT-1005",
+            "Shift": "Afternoon",
+            "Machine / Zone": "Labeler",
+            "Localisation": "Packaging",
+            "Demandeur": "Production",
+            "Type Intervention": "Corrective",
+            "Start Time": "15:15",
+            "End Time": "16:00",
+            "Duration Min": 45,
+            "Intervenant(s)": "Maintenance B",
+            "Cause / Problem": "Label alignment drift",
+            "Intervention / Actions": "Adjusted label sensor and roll position",
+            "Result / Commentaire": "OK",
+            "Spare Parts / Réf": "",
+            "Quantity": 0,
+            "Status": "Open",
+            "Repeat Issue": "No",
+        },
+        {
+            "Date": "2026-04-12",
+            "N° OT": "OT-1006",
+            "Shift": "Night",
+            "Machine / Zone": "Utilities Air",
+            "Localisation": "Utilities",
+            "Demandeur": "Production",
+            "Type Intervention": "Corrective",
+            "Start Time": "02:10",
+            "End Time": "03:25",
+            "Duration Min": 75,
+            "Intervenant(s)": "Utilities Tech",
+            "Cause / Problem": "Low air pressure alarm",
+            "Intervention / Actions": "Checked compressor and drained water trap",
+            "Result / Commentaire": "Pressure stable",
+            "Spare Parts / Réf": "",
+            "Quantity": 0,
+            "Status": "Closed",
+            "Repeat Issue": "No",
+        },
+    ]
+    df = pd.DataFrame(records)
+    df["Date"] = pd.to_datetime(df["Date"])
+    df["Month"] = df["Date"].dt.to_period("M").astype("string")
+    df["ISO Week"] = df["Date"].dt.isocalendar().week.astype("Int64")
+    return df
+
+
+def demo_action_plan() -> pd.DataFrame:
+    """Return a small sample action tracker for preview mode."""
+    return pd.DataFrame(
+        [
+            {
+                "Problem": "Filler sensor jam",
+                "Root Cause": "Sensor bracket vibration and contamination",
+                "Corrective Action": "Replace bracket and add cleaning point to PM",
+                "Owner": "Maintenance Lead",
+                "Deadline": pd.Timestamp("2026-04-20"),
+                "Status": "Open",
+                "Result / Verification": "Track recurrence for 4 weeks",
+                "Effectiveness": "Pending",
+                "Link to Data": "OT-1001 / OT-1004",
+            },
+            {
+                "Problem": "Film material tearing",
+                "Root Cause": "Material tension variation",
+                "Corrective Action": "Review supplier reel quality and standard tension setup",
+                "Owner": "Quality / Supply Chain",
+                "Deadline": pd.Timestamp("2026-04-18"),
+                "Status": "Follow-up",
+                "Result / Verification": "Compare defect rate next production runs",
+                "Effectiveness": "Pending",
+                "Link to Data": "OT-1003",
+            },
+        ]
+    )
