@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Packaging Performance & RCA Dashboard Preview</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #1f4e79;
+      --light: #f4f7fb;
+      --border: #d9e2ef;
+      --green: #d9ead3;
+      --orange: #fce5cd;
+      --red: #f4cccc;
+      --text: #243447;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: var(--light); color: var(--text); }
+    header { background: linear-gradient(120deg, var(--navy), var(--blue)); color: white; padding: 28px 42px; }
+    header h1 { margin: 0 0 8px; font-size: 30px; }
+    header p { margin: 0; opacity: .88; }
+    main { padding: 28px 42px 48px; }
+    .notice { background: #fff8e1; border: 1px solid #ffe08a; padding: 14px 16px; border-radius: 12px; margin-bottom: 22px; }
+    .grid { display: grid; gap: 18px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 6px 20px rgba(23,54,93,.08); }
+    .metric-label { font-size: 13px; color: #5d6d7e; text-transform: uppercase; letter-spacing: .04em; }
+    .metric-value { font-size: 31px; color: var(--navy); font-weight: 800; margin-top: 8px; }
+    h2 { margin: 28px 0 14px; color: var(--navy); }
+    .charts { grid-template-columns: 1.2fr .8fr; }
+    .bars { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .bar-row { display: grid; grid-template-columns: 145px 1fr 52px; align-items: center; gap: 10px; font-size: 14px; }
+    .bar-bg { background: #edf2f7; height: 13px; border-radius: 99px; overflow: hidden; }
+    .bar { background: var(--blue); height: 100%; border-radius: 99px; }
+    .line { height: 220px; border-left: 2px solid #c9d6e5; border-bottom: 2px solid #c9d6e5; position: relative; margin-top: 24px; }
+    .line svg { width: 100%; height: 100%; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: var(--blue); color: white; text-align: left; padding: 11px; }
+    td { border-bottom: 1px solid var(--border); padding: 11px; background: white; }
+    .pill { border-radius: 99px; padding: 4px 10px; display: inline-block; font-weight: 700; }
+    .high { background: var(--red); color: #7a1f1f; }
+    .medium { background: var(--orange); color: #7a4a00; }
+    .low { background: var(--green); color: #2f6627; }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 980px) { .kpis, .charts, .two { grid-template-columns: 1fr; } main, header { padding-left: 20px; padding-right: 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📦 Packaging Performance & RCA Dashboard</h1>
+    <p>Preview mockup — run the Streamlit app for interactive filters, live Excel loading, and exports.</p>
+  </header>
+  <main>
+    <div class="notice"><strong>Preview mode:</strong> This static page mirrors the intended management layout using demo values. The real app can also preview with built-in demo data when the Excel workbook is missing.</div>
+
+    <h2>A. Executive Summary</h2>
+    <section class="grid kpis">
+      <div class="card"><div class="metric-label">Total Records</div><div class="metric-value">6</div></div>
+      <div class="card"><div class="metric-label">Total Hours</div><div class="metric-value">7.3</div></div>
+      <div class="card"><div class="metric-label">Corrective</div><div class="metric-value">5</div></div>
+      <div class="card"><div class="metric-label">Closure Rate</div><div class="metric-value">67%</div></div>
+      <div class="card"><div class="metric-label">Preventive</div><div class="metric-value">1</div></div>
+      <div class="card"><div class="metric-label">Follow-up/Open</div><div class="metric-value">2</div></div>
+      <div class="card"><div class="metric-label">Repeat Issues</div><div class="metric-value">3</div></div>
+      <div class="card"><div class="metric-label">Average Duration</div><div class="metric-value">73 min</div></div>
+    </section>
+
+    <h2>B. Performance Analysis</h2>
+    <section class="grid charts">
+      <div class="card">
+        <strong>Daily intervention duration trend</strong>
+        <div class="line">
+          <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="line trend">
+            <polyline fill="none" stroke="#1f4e79" stroke-width="5" points="0,150 120,175 240,65 360,35 480,120 600,70" />
+            <g fill="#c0504d"><circle cx="0" cy="150" r="6"/><circle cx="120" cy="175" r="6"/><circle cx="240" cy="65" r="6"/><circle cx="360" cy="35" r="6"/><circle cx="480" cy="120" r="6"/><circle cx="600" cy="70" r="6"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Duration by machine / zone</strong>
+        <div class="bars">
+          <div class="bar-row"><span>Filler Line 1</span><div class="bar-bg"><div class="bar" style="width:100%"></div></div><b>170</b></div>
+          <div class="bar-row"><span>Wrapper</span><div class="bar-bg"><div class="bar" style="width:65%"></div></div><b>110</b></div>
+          <div class="bar-row"><span>Utilities Air</span><div class="bar-bg"><div class="bar" style="width:44%"></div></div><b>75</b></div>
+          <div class="bar-row"><span>Labeler</span><div class="bar-bg"><div class="bar" style="width:26%"></div></div><b>45</b></div>
+          <div class="bar-row"><span>Cartoner</span><div class="bar-bg"><div class="bar" style="width:24%"></div></div><b>40</b></div>
+        </div>
+      </div>
+    </section>
+
+    <h2>C. RCA Focus</h2>
+    <section class="card">
+      <table>
+        <thead><tr><th>Problem</th><th>Evidence from data</th><th>Recommended corrective action</th><th>Priority</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td>Filler Line 1: Filler sensor jam</td><td>2 records, 170 min loss</td><td>Replace bracket, clean sensor, update PM frequency.</td><td><span class="pill high">High</span></td><td>Maintenance Lead</td></tr>
+          <tr><td>Wrapper: Film material tearing</td><td>1 repeat record, 110 min loss</td><td>Review material quality and standardize tension setup.</td><td><span class="pill medium">Medium</span></td><td>Quality / Supply Chain</td></tr>
+          <tr><td>Utilities Air: Low air pressure alarm</td><td>75 min loss</td><td>Trend compressor pressure and add escalation threshold.</td><td><span class="pill low">Low</span></td><td>Utilities Technician</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h2>D. Action Plan + Data Quality</h2>
+    <section class="grid two">
+      <div class="card">
+        <strong>Open / follow-up actions</strong>
+        <div class="bars">
+          <div class="bar-row"><span>Open</span><div class="bar-bg"><div class="bar" style="width:100%"></div></div><b>1</b></div>
+          <div class="bar-row"><span>Follow-up</span><div class="bar-bg"><div class="bar" style="width:100%"></div></div><b>1</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Data-quality checks</strong>
+        <p><span class="pill low">OK</span> Demo data passes configured validation checks.</p>
+        <p>Real workbook checks include missing duration, missing machine, invalid status/repeat issue, duplicates, and missing corrective cause.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
